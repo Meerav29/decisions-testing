@@ -22,6 +22,7 @@ const CONFIGS: Record<string, { folders: Folder[]; body: (b: string) => string }
   manyfolders: { folders: MANY, body: b => b },
   headtail: { folders: BASE, body: headTail },
   base2: { folders: BASE, body: b => b },
+  fixed: { folders: BASE, body: b => b }, // same as base, but with the updated questions.ts (head+tail body, assistant lines dropped)
 };
 
 const corpus = JSON.parse(readFileSync(new URL('./corpus.json', import.meta.url), 'utf8'));

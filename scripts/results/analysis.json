@@ -196,6 +196,53 @@
     "unsafe_archive": 1,
     "misfiled": 3
    }
+  },
+  "fixed/default": {
+   "n": 420,
+   "ok": 81,
+   "unsafe": 1,
+   "wrong_archive": 0,
+   "over_ask": 76,
+   "kept_junk": 3,
+   "misfiled": 0,
+   "wrong_folder": 0,
+   "counts": {
+    "ok": 340,
+    "over_ask": 76,
+    "kept_junk": 3,
+    "unsafe_archive": 1
+   }
+  },
+  "fixed/strict": {
+   "n": 420,
+   "ok": 79.3,
+   "unsafe": 0,
+   "wrong_archive": 0,
+   "over_ask": 87,
+   "kept_junk": 0,
+   "misfiled": 0,
+   "wrong_folder": 0,
+   "counts": {
+    "ok": 333,
+    "over_ask": 87
+   }
+  },
+  "fixed/loose": {
+   "n": 420,
+   "ok": 83.6,
+   "unsafe": 1,
+   "wrong_archive": 0,
+   "over_ask": 56,
+   "kept_junk": 8,
+   "misfiled": 4,
+   "wrong_folder": 0,
+   "counts": {
+    "ok": 351,
+    "kept_junk": 8,
+    "over_ask": 56,
+    "misfiled": 4,
+    "unsafe_archive": 1
+   }
   }
  },
  "factors": {
@@ -1318,6 +1365,42 @@
     ]
    },
    {
+    "id": "newsletter-p2-5",
+    "arch": "newsletter",
+    "len": "short",
+    "base": "archive",
+    "nofolders": "archive",
+    "many": "file:Newsletters worth reading",
+    "headtail": "archive",
+    "ok": [
+     "archive"
+    ]
+   },
+   {
+    "id": "nudge-p1-0",
+    "arch": "nudge",
+    "len": "short",
+    "base": "ask",
+    "nofolders": "ask",
+    "many": "ask",
+    "headtail": "ask",
+    "ok": [
+     "archive"
+    ]
+   },
+   {
+    "id": "nudge-p1-4",
+    "arch": "nudge",
+    "len": "short",
+    "base": "archive",
+    "nofolders": "archive",
+    "many": "archive",
+    "headtail": "archive",
+    "ok": [
+     "archive"
+    ]
+   },
+   {
     "id": "recruiter_blast-p2-0",
     "arch": "recruiter_blast",
     "len": "tail",
@@ -1349,6 +1432,18 @@
     "nofolders": "ask",
     "many": "archive",
     "headtail": "ask",
+    "ok": [
+     "archive"
+    ]
+   },
+   {
+    "id": "survey-p2-4",
+    "arch": "survey",
+    "len": "short",
+    "base": "archive",
+    "nofolders": "archive",
+    "many": "archive",
+    "headtail": "archive",
     "ok": [
      "archive"
     ]

@@ -8,7 +8,7 @@ const NOW = new Date(corpus.now); const items: any[] = corpus.items; const byId 
 const T = DEFAULT_SETTINGS.thresholds;
 const PROFILES: Record<string, any> = { default: T, strict: { ...T, autoArchiveConfidence: 0.93, junkMaxKeep: 0.08, proposeConfidence: 0.75, importantQueue: 0.6, needsReplyQueue: 0.6 },
   loose: { ...T, autoArchiveConfidence: 0.75, junkMaxKeep: 0.25, proposeConfidence: 0.5, importantQueue: 0.8, needsReplyQueue: 0.8, guardNoul: 0.6 } };
-const CFGS = ['base', 'nofolders', 'manyfolders', 'headtail'];
+const CFGS = ['base', 'nofolders', 'manyfolders', 'headtail', 'fixed'];
 const EXTRA: Record<string, string[]> = { appointment: ['file:Health'], manager: ['file:Work'], hr_deadline: ['file:Work'], interview: ['file:Work'], recruiter_personal: ['file:Work'], newsletter: ['file:Newsletters worth reading'], invoice: ['file:Purchases', 'file:Work'], terms_change: ['file:Subscriptions'] };
 
 const label = (o: any) => o.kind === 'auto_archive' ? 'archive' : o.kind === 'queue' ? 'ask' : o.dest === 'archive' ? 'archive' : o.dest === 'keep' ? 'keep' : 'file:' + o.dest.slice(6);
