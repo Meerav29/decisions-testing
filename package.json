@@ -12,6 +12,8 @@
     "drill": "tsx scripts/drill.ts",
     "extra": "tsx scripts/extra.ts",
     "prep": "tsx scripts/prep-dashboard.ts",
+    "stability": "tsx scripts/stability.ts .env",
+    "stability:analyze": "tsx scripts/stability-analyze.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": { "@typesafe-ai/sdk": "0.7.0" },

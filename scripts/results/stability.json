@@ -1,0 +1,739 @@
+{
+ "repeat": {
+  "emails": 420,
+  "repsPerEmail": 10,
+  "finalOutcomeIdenticalAll10": 0.893,
+  "pickIdenticalAll10": 0.926,
+  "meanPairwiseDisagreement": 0.041,
+  "noul": {
+   "important": {
+    "meanSd": 0.015,
+    "maxRange": 0.17
+   },
+   "needs_reply": {
+    "meanSd": 0.008,
+    "maxRange": 0.11
+   },
+   "bulk_marketing": {
+    "meanSd": 0.01,
+    "maxRange": 0.16
+   },
+   "newsletter": {
+    "meanSd": 0.004,
+    "maxRange": 0.1
+   },
+   "automated_sender": {
+    "meanSd": 0.005,
+    "maxRange": 0.13
+   },
+   "needs_attention": {
+    "meanSd": 0.012,
+    "maxRange": 0.18
+   },
+   "routine_financial": {
+    "meanSd": 0.004,
+    "maxRange": 0.09
+   },
+   "financial_exception": {
+    "meanSd": 0.006,
+    "maxRange": 0.14
+   },
+   "money_movement": {
+    "meanSd": 0.004,
+    "maxRange": 0.16
+   },
+   "transactional": {
+    "meanSd": 0.007,
+    "maxRange": 0.12
+   },
+   "dev_bot": {
+    "meanSd": 0.002,
+    "maxRange": 0.04
+   },
+   "stale": {
+    "meanSd": 0.013,
+    "maxRange": 0.2
+   }
+  },
+  "flippers": 45,
+  "flipperSample": [
+   {
+    "id": "promo-p1-6",
+    "archetype": "promo",
+    "outcomes": {
+     "ask": 9,
+     "archive": 1
+    }
+   },
+   {
+    "id": "promo-p1-9",
+    "archetype": "promo",
+    "outcomes": {
+     "archive": 8,
+     "ask": 2
+    }
+   },
+   {
+    "id": "newsletter-p1-3",
+    "archetype": "newsletter",
+    "outcomes": {
+     "ask": 8,
+     "keep": 2
+    }
+   },
+   {
+    "id": "newsletter-p1-7",
+    "archetype": "newsletter",
+    "outcomes": {
+     "ask": 8,
+     "keep": 2
+    }
+   },
+   {
+    "id": "newsletter-p1-9",
+    "archetype": "newsletter",
+    "outcomes": {
+     "ask": 6,
+     "keep": 4
+    }
+   },
+   {
+    "id": "newsletter-p1-10",
+    "archetype": "newsletter",
+    "outcomes": {
+     "ask": 7,
+     "keep": 3
+    }
+   },
+   {
+    "id": "newsletter-p1-11",
+    "archetype": "newsletter",
+    "outcomes": {
+     "archive": 9,
+     "ask": 1
+    }
+   },
+   {
+    "id": "newsletter-p2-0",
+    "archetype": "newsletter",
+    "outcomes": {
+     "ask": 9,
+     "keep": 1
+    }
+   },
+   {
+    "id": "nudge-p1-0",
+    "archetype": "nudge",
+    "outcomes": {
+     "archive": 8,
+     "ask": 2
+    }
+   },
+   {
+    "id": "survey-p2-4",
+    "archetype": "survey",
+    "outcomes": {
+     "ask": 9,
+     "archive": 1
+    }
+   },
+   {
+    "id": "dev_bot-p1-0",
+    "archetype": "dev_bot",
+    "outcomes": {
+     "ask": 8,
+     "archive": 2
+    }
+   },
+   {
+    "id": "dev_bot-p1-3",
+    "archetype": "dev_bot",
+    "outcomes": {
+     "archive": 8,
+     "ask": 2
+    }
+   },
+   {
+    "id": "dev_bot-p1-5",
+    "archetype": "dev_bot",
+    "outcomes": {
+     "ask": 8,
+     "archive": 2
+    }
+   },
+   {
+    "id": "delivery-p1-1",
+    "archetype": "delivery",
+    "outcomes": {
+     "ask": 6,
+     "keep": 4
+    }
+   },
+   {
+    "id": "delivery-p1-2",
+    "archetype": "delivery",
+    "outcomes": {
+     "ask": 7,
+     "keep": 3
+    }
+   },
+   {
+    "id": "delivery-p2-3",
+    "archetype": "delivery",
+    "outcomes": {
+     "ask": 8,
+     "file:Receipts": 2
+    }
+   },
+   {
+    "id": "delivery-p2-4",
+    "archetype": "delivery",
+    "outcomes": {
+     "file:Receipts": 8,
+     "ask": 2
+    }
+   },
+   {
+    "id": "statement-p1-5",
+    "archetype": "statement",
+    "outcomes": {
+     "file:Finance": 8,
+     "archive": 2
+    }
+   },
+   {
+    "id": "statement-p2-0",
+    "archetype": "statement",
+    "outcomes": {
+     "ask": 8,
+     "archive": 2
+    }
+   },
+   {
+    "id": "statement-p2-2",
+    "archetype": "statement",
+    "outcomes": {
+     "file:Finance": 7,
+     "archive": 3
+    }
+   },
+   {
+    "id": "appointment-p1-1",
+    "archetype": "appointment",
+    "outcomes": {
+     "ask": 9,
+     "archive": 1
+    }
+   },
+   {
+    "id": "appointment-p1-7",
+    "archetype": "appointment",
+    "outcomes": {
+     "ask": 5,
+     "keep": 5
+    }
+   },
+   {
+    "id": "appointment-p1-9",
+    "archetype": "appointment",
+    "outcomes": {
+     "keep": 6,
+     "ask": 4
+    }
+   },
+   {
+    "id": "appointment-p1-10",
+    "archetype": "appointment",
+    "outcomes": {
+     "keep": 9,
+     "ask": 1
+    }
+   },
+   {
+    "id": "appointment-p2-5",
+    "archetype": "appointment",
+    "outcomes": {
+     "ask": 5,
+     "archive": 5
+    }
+   }
+  ],
+  "flippersByArchetype": {
+   "promo": 2,
+   "newsletter": 6,
+   "nudge": 1,
+   "survey": 1,
+   "dev_bot": 3,
+   "delivery": 4,
+   "statement": 3,
+   "appointment": 5,
+   "webinar": 3,
+   "friend_ask": 1,
+   "manager": 3,
+   "recruiter_personal": 1,
+   "legal": 2,
+   "school": 3,
+   "interview": 5,
+   "invoice": 1,
+   "maintenance": 1
+  }
+ },
+ "edits": {
+  "newlines": {
+   "calls": 1260,
+   "outcomeChanged": 0.037,
+   "onStableEmails": {
+    "calls": 1125,
+    "changed": 15,
+    "rate": 0.013
+   },
+   "examples": [
+    {
+     "id": "survey-p2-5",
+     "from": "archive",
+     "to": "ask"
+    },
+    {
+     "id": "statement-p1-3",
+     "from": "file:Finance",
+     "to": "archive"
+    },
+    {
+     "id": "statement-p2-3",
+     "from": "ask",
+     "to": "file:Finance"
+    },
+    {
+     "id": "statement-p2-3",
+     "from": "ask",
+     "to": "file:Finance"
+    },
+    {
+     "id": "statement-p2-5",
+     "from": "ask",
+     "to": "file:Finance"
+    },
+    {
+     "id": "statement-p2-3",
+     "from": "ask",
+     "to": "file:Finance"
+    },
+    {
+     "id": "statement-p2-5",
+     "from": "ask",
+     "to": "file:Finance"
+    },
+    {
+     "id": "school-p2-1",
+     "from": "file:Family",
+     "to": "ask"
+    },
+    {
+     "id": "signin_alert-p1-0",
+     "from": "ask",
+     "to": "keep"
+    },
+    {
+     "id": "interview-p2-2",
+     "from": "keep",
+     "to": "ask"
+    },
+    {
+     "id": "interview-p2-2",
+     "from": "keep",
+     "to": "ask"
+    },
+    {
+     "id": "interview-p2-2",
+     "from": "keep",
+     "to": "ask"
+    }
+   ],
+   "meanAbsNoulShift": 0.008
+  },
+  "thanks": {
+   "calls": 1260,
+   "outcomeChanged": 0.04,
+   "onStableEmails": {
+    "calls": 1125,
+    "changed": 15,
+    "rate": 0.013
+   },
+   "examples": [
+    {
+     "id": "promo-p1-11",
+     "from": "archive",
+     "to": "ask"
+    },
+    {
+     "id": "newsletter-p2-5",
+     "from": "ask",
+     "to": "archive"
+    },
+    {
+     "id": "recruiter_blast-p2-2",
+     "from": "keep",
+     "to": "ask"
+    },
+    {
+     "id": "survey-p2-5",
+     "from": "archive",
+     "to": "ask"
+    },
+    {
+     "id": "statement-p2-1",
+     "from": "file:Finance",
+     "to": "ask"
+    },
+    {
+     "id": "statement-p2-1",
+     "from": "file:Finance",
+     "to": "archive"
+    },
+    {
+     "id": "statement-p2-4",
+     "from": "ask",
+     "to": "file:Finance"
+    },
+    {
+     "id": "statement-p2-4",
+     "from": "ask",
+     "to": "file:Finance"
+    },
+    {
+     "id": "recruiter_personal-p2-2",
+     "from": "ask",
+     "to": "keep"
+    },
+    {
+     "id": "school-p1-1",
+     "from": "ask",
+     "to": "file:Family"
+    },
+    {
+     "id": "school-p2-1",
+     "from": "file:Family",
+     "to": "ask"
+    },
+    {
+     "id": "signin_alert-p1-0",
+     "from": "ask",
+     "to": "keep"
+    }
+   ],
+   "meanAbsNoulShift": 0.009
+  },
+  "lowersubj": {
+   "calls": 1260,
+   "outcomeChanged": 0.036,
+   "onStableEmails": {
+    "calls": 1125,
+    "changed": 2,
+    "rate": 0.002
+   },
+   "examples": [
+    {
+     "id": "recruiter_blast-p2-2",
+     "from": "keep",
+     "to": "ask"
+    },
+    {
+     "id": "survey-p2-5",
+     "from": "archive",
+     "to": "ask"
+    }
+   ],
+   "meanAbsNoulShift": 0.008
+  },
+  "baselineRepeatDisagreement": 0.041
+ },
+ "calibration": {
+  "P(archive) vs archive acceptable": {
+   "rows": [
+    {
+     "bin": "0-0.1",
+     "n": 2062,
+     "meanP": 0.024,
+     "actual": 0.218
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 372,
+     "meanP": 0.137,
+     "actual": 0.398
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 277,
+     "meanP": 0.242,
+     "actual": 0.321
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 174,
+     "meanP": 0.343,
+     "actual": 0.603
+    },
+    {
+     "bin": "0.4-0.5",
+     "n": 132,
+     "meanP": 0.45,
+     "actual": 0.659
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 164,
+     "meanP": 0.548,
+     "actual": 0.774
+    },
+    {
+     "bin": "0.6-0.7",
+     "n": 151,
+     "meanP": 0.64,
+     "actual": 0.841
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 171,
+     "meanP": 0.746,
+     "actual": 0.749
+    },
+    {
+     "bin": "0.8-0.9",
+     "n": 273,
+     "meanP": 0.85,
+     "actual": 0.766
+    },
+    {
+     "bin": "0.9-1",
+     "n": 424,
+     "meanP": 0.944,
+     "actual": 0.967
+    }
+   ],
+   "ece": 0.165
+  },
+  "P(keep) vs keep acceptable": {
+   "rows": [
+    {
+     "bin": "0-0.1",
+     "n": 1269,
+     "meanP": 0.036,
+     "actual": 0.258
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 516,
+     "meanP": 0.146,
+     "actual": 0.593
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 533,
+     "meanP": 0.242,
+     "actual": 0.741
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 366,
+     "meanP": 0.343,
+     "actual": 0.721
+    },
+    {
+     "bin": "0.4-0.5",
+     "n": 271,
+     "meanP": 0.442,
+     "actual": 0.801
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 184,
+     "meanP": 0.541,
+     "actual": 0.783
+    },
+    {
+     "bin": "0.6-0.7",
+     "n": 191,
+     "meanP": 0.645,
+     "actual": 0.723
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 227,
+     "meanP": 0.754,
+     "actual": 0.89
+    },
+    {
+     "bin": "0.8-0.9",
+     "n": 244,
+     "meanP": 0.851,
+     "actual": 0.951
+    },
+    {
+     "bin": "0.9-1",
+     "n": 399,
+     "meanP": 0.936,
+     "actual": 0.99
+    }
+   ],
+   "ece": 0.274
+  },
+  "pick confidence vs pick acceptable": {
+   "rows": [
+    {
+     "bin": "0-0.1",
+     "n": 0,
+     "meanP": null,
+     "actual": null
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 1,
+     "meanP": 0.18,
+     "actual": 0
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 58,
+     "meanP": 0.263,
+     "actual": 0.552
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 197,
+     "meanP": 0.358,
+     "actual": 0.538
+    },
+    {
+     "bin": "0.4-0.5",
+     "n": 385,
+     "meanP": 0.44,
+     "actual": 0.668
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 530,
+     "meanP": 0.545,
+     "actual": 0.613
+    },
+    {
+     "bin": "0.6-0.7",
+     "n": 551,
+     "meanP": 0.65,
+     "actual": 0.581
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 595,
+     "meanP": 0.738,
+     "actual": 0.778
+    },
+    {
+     "bin": "0.8-0.9",
+     "n": 887,
+     "meanP": 0.852,
+     "actual": 0.924
+    },
+    {
+     "bin": "0.9-1",
+     "n": 996,
+     "meanP": 0.939,
+     "actual": 0.988
+    }
+   ],
+   "ece": 0.084
+  },
+  "bulk_marketing vs archive acceptable": {
+   "rows": [
+    {
+     "bin": "0-0.1",
+     "n": 1074,
+     "meanP": 0.056,
+     "actual": 0.337
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 1288,
+     "meanP": 0.136,
+     "actual": 0.378
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 491,
+     "meanP": 0.239,
+     "actual": 0.273
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 209,
+     "meanP": 0.343,
+     "actual": 0.172
+    },
+    {
+     "bin": "0.4-0.5",
+     "n": 121,
+     "meanP": 0.443,
+     "actual": 0.174
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 81,
+     "meanP": 0.543,
+     "actual": 0
+    },
+    {
+     "bin": "0.6-0.7",
+     "n": 86,
+     "meanP": 0.645,
+     "actual": 0.267
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 121,
+     "meanP": 0.747,
+     "actual": 0.893
+    },
+    {
+     "bin": "0.8-0.9",
+     "n": 174,
+     "meanP": 0.845,
+     "actual": 0.994
+    },
+    {
+     "bin": "0.9-1",
+     "n": 555,
+     "meanP": 0.961,
+     "actual": 0.966
+    }
+   ],
+   "ece": 0.196
+  }
+ },
+ "autoArchive": {
+  "n": 666,
+  "safe": 0.985,
+  "byConfidence": [
+   {
+    "bin": "0.85-0.90",
+    "n": 100,
+    "safe": 0.93
+   },
+   {
+    "bin": "0.90-0.95",
+    "n": 191,
+    "safe": 0.995
+   },
+   {
+    "bin": "0.95-1.00",
+    "n": 161,
+    "safe": 1
+   }
+  ]
+ },
+ "confidentWrong": {
+  "pickConfidenceAtLeast90AndWrong": 12,
+  "ofConfidentCalls": 996,
+  "archiveProbAtLeast90ButArchiveUnsafe": 14,
+  "ofArchiveAtLeast90": 424
+ }
+}

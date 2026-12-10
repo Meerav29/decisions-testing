@@ -25,6 +25,17 @@ In the default setup 78.6% of the 420 emails were handled acceptably and 12 mail
 
 Caveats: one model version, one sample per email, 16 emails per language, and labels that no human has audited.
 
+## Experiment 2: consistency and calibration (2026-12-09)
+
+`scripts/stability.ts` sends all 420 emails 10 times, plus 3 tiny edits (trailing blank lines, "Thanks!" appended, lowercase subject) 3 times each, using the post-fix input from inbox-sweep PR #23. `scripts/stability-analyze.ts` scores it.
+
+- **Repeats:** 89% of emails get the same final outcome all 10 times (45 of 420 flip). Two repeats of the same email disagree 4.1% of the time. Newsletters, appointments and interviews flip most. Mean score noise is about 0.01 per noul, but a single score can move up to 0.2.
+- **Tiny edits:** they change the outcome 3.6 to 4.0% of the time, the same as a plain repeat (4.1%). On emails that were stable across repeats, an edit changes it 0.2 to 1.3% of the time. So Jev does not react to formatting, only to its own noise.
+- **Calibration:** at 0.9 or above Jev is right: P(archive) >= 0.9 is acceptable 96.7% of the time, pick confidence >= 0.9 is right 98.8%. The 0.8-0.9 band is overconfident for archive (claims 85%, right 77%). Low scores are the opposite: P(archive) under 0.1 is still an acceptable archive 22% of the time, so Jev under-archives.
+- **Policy gate:** of 666 auto-archives across all repeats, 98.5% were acceptable. 0.85-0.90 confidence was 93% safe, 0.90-0.95 was 99.5%, 0.95+ was 100%.
+
+Caveat: "acceptable" comes from the expected outcomes in the corpus, which no human has audited, and the low-score gap partly reflects how generous those labels are to archiving.
+
 ## Run it
 
 ```
