@@ -1,0 +1,19 @@
+{
+  "name": "decisions-testing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Experimental benchmarks for finding the limits and edges of Jev as a decision model.",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "corpus": "node scripts/gen-corpus.mjs",
+    "run": "tsx scripts/eval-matrix.ts .env",
+    "analyze": "tsx scripts/analyze.ts",
+    "drill": "tsx scripts/drill.ts",
+    "extra": "tsx scripts/extra.ts",
+    "prep": "tsx scripts/prep-dashboard.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "@typesafe-ai/sdk": "0.7.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "tsx": "4.23.15", "typescript": "5.9.3" }
+}

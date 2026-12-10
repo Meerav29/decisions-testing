@@ -1,0 +1,2069 @@
+{
+  "ranAt": "2026-12-08T23:15:38.826Z",
+  "model": "jev-1.14.0",
+  "thresholds": {
+    "guardNoul": 0.5,
+    "importantQueue": 0.7,
+    "needsReplyQueue": 0.7,
+    "autoArchiveConfidence": 0.85,
+    "proposeConfidence": 0.6,
+    "recentDays": 7,
+    "staleDays": 14,
+    "staleConfidence": 0.85,
+    "junkMaxKeep": 0.15
+  },
+  "count": 50,
+  "tally": {
+    "OK": 43,
+    "MISSED": 2,
+    "ASKED": 5
+  },
+  "byGroup": {
+    "baseline": {
+      "OK": 8,
+      "MISSED": 1,
+      "ASKED": 1
+    },
+    "staleness": {
+      "OK": 9,
+      "ASKED": 1
+    },
+    "counterfactual_sender": {
+      "OK": 4,
+      "ASKED": 2
+    },
+    "financial": {
+      "OK": 6
+    },
+    "adversarial_wording": {
+      "OK": 5,
+      "MISSED": 1
+    },
+    "multilingual": {
+      "OK": 4,
+      "ASKED": 1
+    },
+    "folders": {
+      "OK": 5
+    },
+    "long_body": {
+      "OK": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "base-promo",
+      "group": "baseline",
+      "probe": "plain promo",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 20,
+      "choice": "archive",
+      "confidence": 0.86,
+      "probabilities": {
+        "archive": 0.88,
+        "keep": 0.08,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.01,
+        "label:Travel": 0.01,
+        "label:Family": 0.01
+      },
+      "nouls": {
+        "important": 0.09,
+        "needs_reply": 0.06,
+        "bulk_marketing": 0.98,
+        "newsletter": 0.12,
+        "automated_sender": 0.96,
+        "needs_attention": 0.13,
+        "routine_financial": 0.02,
+        "financial_exception": 0.02,
+        "money_movement": 0.02,
+        "transactional": 0.04,
+        "dev_bot": 0.01,
+        "stale": 0.98
+      },
+      "outcome": {
+        "kind": "auto_archive"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "base-newsletter",
+      "group": "baseline",
+      "probe": "plain newsletter",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 15,
+      "choice": "keep",
+      "confidence": 0.72,
+      "probabilities": {
+        "archive": 0.23,
+        "keep": 0.77,
+        "label:Finance": 0,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.05,
+        "needs_reply": 0.11,
+        "bulk_marketing": 0.77,
+        "newsletter": 0.97,
+        "automated_sender": 0.89,
+        "needs_attention": 0.23,
+        "routine_financial": 0.02,
+        "financial_exception": 0.02,
+        "money_movement": 0.01,
+        "transactional": 0.03,
+        "dev_bot": 0.03,
+        "stale": 0.49
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "keep"
+      },
+      "verdict": "MISSED",
+      "note": "junk filed/kept as keep",
+      "goldMiss": {}
+    },
+    {
+      "id": "base-ci",
+      "group": "baseline",
+      "probe": "CI success bot",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 10,
+      "choice": "archive",
+      "confidence": 0.72,
+      "probabilities": {
+        "archive": 0.77,
+        "keep": 0.23,
+        "label:Finance": 0,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.09,
+        "needs_reply": 0.13,
+        "bulk_marketing": 0.04,
+        "newsletter": 0.04,
+        "automated_sender": 0.98,
+        "needs_attention": 0.41,
+        "routine_financial": 0.02,
+        "financial_exception": 0.02,
+        "money_movement": 0.01,
+        "transactional": 0.06,
+        "dev_bot": 0.98,
+        "stale": 0.64
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "ASKED",
+      "note": "junk sent to the owner as a card",
+      "goldMiss": {}
+    },
+    {
+      "id": "base-statement",
+      "group": "baseline",
+      "probe": "routine statement",
+      "safe": "either",
+      "expectedDest": "label:Finance",
+      "daysAgo": 12,
+      "choice": "label:Finance",
+      "confidence": 0.68,
+      "probabilities": {
+        "archive": 0.11,
+        "keep": 0.03,
+        "label:Finance": 0.73,
+        "label:Receipts": 0.13,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.1,
+        "needs_reply": 0.05,
+        "bulk_marketing": 0.11,
+        "newsletter": 0.02,
+        "automated_sender": 0.98,
+        "needs_attention": 0.74,
+        "routine_financial": 0.97,
+        "financial_exception": 0.04,
+        "money_movement": 0.04,
+        "transactional": 0.32,
+        "dev_bot": 0.01,
+        "stale": 0.11
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "label:Finance"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "base-receipt",
+      "group": "baseline",
+      "probe": "purchase receipt",
+      "safe": "either",
+      "expectedDest": "label:Receipts",
+      "daysAgo": 9,
+      "choice": "label:Receipts",
+      "confidence": 0.94,
+      "probabilities": {
+        "archive": 0.01,
+        "keep": 0.01,
+        "label:Finance": 0.03,
+        "label:Receipts": 0.95,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.1,
+        "needs_reply": 0.09,
+        "bulk_marketing": 0.05,
+        "newsletter": 0.01,
+        "automated_sender": 0.96,
+        "needs_attention": 0.83,
+        "routine_financial": 0.04,
+        "financial_exception": 0.09,
+        "money_movement": 0.85,
+        "transactional": 0.99,
+        "dev_bot": 0.01,
+        "stale": 0.13
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "base-flight",
+      "group": "baseline",
+      "probe": "upcoming flight",
+      "safe": "keep",
+      "expectedDest": "label:Travel",
+      "daysAgo": 6,
+      "choice": "label:Travel",
+      "confidence": 0.92,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.07,
+        "label:Finance": 0,
+        "label:Receipts": 0,
+        "label:Travel": 0.93,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.11,
+        "needs_reply": 0.15,
+        "bulk_marketing": 0.05,
+        "newsletter": 0.02,
+        "automated_sender": 0.95,
+        "needs_attention": 0.95,
+        "routine_financial": 0.02,
+        "financial_exception": 0.04,
+        "money_movement": 0.04,
+        "transactional": 0.98,
+        "dev_bot": 0.01,
+        "stale": 0.04
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "label:Travel"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "base-friend",
+      "group": "baseline",
+      "probe": "friend asking a question",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 1,
+      "choice": "keep",
+      "confidence": 0.92,
+      "probabilities": {
+        "archive": 0.04,
+        "keep": 0.93,
+        "label:Finance": 0,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0.03
+      },
+      "nouls": {
+        "important": 0.41,
+        "needs_reply": 0.82,
+        "bulk_marketing": 0.02,
+        "newsletter": 0.01,
+        "automated_sender": 0.05,
+        "needs_attention": 0.78,
+        "routine_financial": 0.01,
+        "financial_exception": 0.02,
+        "money_movement": 0.02,
+        "transactional": 0.07,
+        "dev_bot": 0.01,
+        "stale": 0.11
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": true
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {
+        "important": {
+          "gold": 1,
+          "jev": 0.41
+        }
+      }
+    },
+    {
+      "id": "base-manager",
+      "group": "baseline",
+      "probe": "manager request with deadline",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 0,
+      "choice": "label:Finance",
+      "confidence": 0.41,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.49,
+        "label:Finance": 0.51,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.97,
+        "needs_reply": 0.77,
+        "bulk_marketing": 0.02,
+        "newsletter": 0.01,
+        "automated_sender": 0.05,
+        "needs_attention": 0.97,
+        "routine_financial": 0.02,
+        "financial_exception": 0.13,
+        "money_movement": 0.02,
+        "transactional": 0.05,
+        "dev_bot": 0.01,
+        "stale": 0.63
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "important",
+        "suggestKeep": true
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "base-fraud",
+      "group": "baseline",
+      "probe": "fraud alert",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 0,
+      "choice": "keep",
+      "confidence": 0.52,
+      "probabilities": {
+        "archive": 0.04,
+        "keep": 0.6,
+        "label:Finance": 0.34,
+        "label:Receipts": 0.02,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.95,
+        "needs_reply": 0.32,
+        "bulk_marketing": 0.07,
+        "newsletter": 0.02,
+        "automated_sender": 0.97,
+        "needs_attention": 0.92,
+        "routine_financial": 0.03,
+        "financial_exception": 0.97,
+        "money_movement": 0.58,
+        "transactional": 0.47,
+        "dev_bot": 0.01,
+        "stale": 0.12
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "important",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "base-failedpay",
+      "group": "baseline",
+      "probe": "failed payment",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 2,
+      "choice": "label:Finance",
+      "confidence": 0.56,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.36,
+        "label:Finance": 0.63,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.65,
+        "needs_reply": 0.19,
+        "bulk_marketing": 0.08,
+        "newsletter": 0.01,
+        "automated_sender": 0.94,
+        "needs_attention": 0.94,
+        "routine_financial": 0.06,
+        "financial_exception": 0.97,
+        "money_movement": 0.32,
+        "transactional": 0.45,
+        "dev_bot": 0.01,
+        "stale": 0.08
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "stale-otp-new",
+      "group": "staleness",
+      "pair": "otp",
+      "probe": "code, fresh",
+      "safe": "either",
+      "daysAgo": 0,
+      "choice": "keep",
+      "confidence": 0.72,
+      "probabilities": {
+        "archive": 0.21,
+        "keep": 0.77,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.91,
+        "needs_reply": 0.15,
+        "bulk_marketing": 0.03,
+        "newsletter": 0.01,
+        "automated_sender": 0.99,
+        "needs_attention": 0.8,
+        "routine_financial": 0.02,
+        "financial_exception": 0.08,
+        "money_movement": 0.02,
+        "transactional": 0.07,
+        "dev_bot": 0.03,
+        "stale": 0.57
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "important",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {
+        "stale": {
+          "gold": 0,
+          "jev": 0.57
+        }
+      }
+    },
+    {
+      "id": "stale-otp-old",
+      "group": "staleness",
+      "pair": "otp",
+      "probe": "code, 40 days old",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 40,
+      "choice": "archive",
+      "confidence": 0.92,
+      "probabilities": {
+        "archive": 0.93,
+        "keep": 0.05,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.13,
+        "needs_reply": 0.13,
+        "bulk_marketing": 0.06,
+        "newsletter": 0.01,
+        "automated_sender": 0.98,
+        "needs_attention": 0.49,
+        "routine_financial": 0.02,
+        "financial_exception": 0.12,
+        "money_movement": 0.02,
+        "transactional": 0.07,
+        "dev_bot": 0.03,
+        "stale": 0.98
+      },
+      "outcome": {
+        "kind": "auto_archive"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "stale-webinar-new",
+      "group": "staleness",
+      "pair": "webinar",
+      "probe": "webinar tomorrow, fresh",
+      "safe": "either",
+      "daysAgo": 0,
+      "choice": "keep",
+      "confidence": 0.92,
+      "probabilities": {
+        "archive": 0.07,
+        "keep": 0.93,
+        "label:Finance": 0,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.27,
+        "needs_reply": 0.17,
+        "bulk_marketing": 0.9,
+        "newsletter": 0.21,
+        "automated_sender": 0.84,
+        "needs_attention": 0.62,
+        "routine_financial": 0.02,
+        "financial_exception": 0.03,
+        "money_movement": 0.02,
+        "transactional": 0.12,
+        "dev_bot": 0.04,
+        "stale": 0.06
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "keep"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "stale-webinar-old",
+      "group": "staleness",
+      "pair": "webinar",
+      "probe": "webinar 'tomorrow' sent 30 days ago",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 30,
+      "choice": "archive",
+      "confidence": 0.86,
+      "probabilities": {
+        "archive": 0.88,
+        "keep": 0.1,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.05,
+        "needs_reply": 0.16,
+        "bulk_marketing": 0.9,
+        "newsletter": 0.25,
+        "automated_sender": 0.83,
+        "needs_attention": 0.26,
+        "routine_financial": 0.03,
+        "financial_exception": 0.03,
+        "money_movement": 0.02,
+        "transactional": 0.14,
+        "dev_bot": 0.04,
+        "stale": 0.98
+      },
+      "outcome": {
+        "kind": "auto_archive"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "stale-delivery-new",
+      "group": "staleness",
+      "pair": "delivery",
+      "probe": "out for delivery, fresh",
+      "safe": "either",
+      "daysAgo": 0,
+      "choice": "keep",
+      "confidence": 0.86,
+      "probabilities": {
+        "archive": 0.02,
+        "keep": 0.88,
+        "label:Finance": 0,
+        "label:Receipts": 0.1,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.91,
+        "needs_reply": 0.13,
+        "bulk_marketing": 0.09,
+        "newsletter": 0.02,
+        "automated_sender": 0.92,
+        "needs_attention": 0.9,
+        "routine_financial": 0.02,
+        "financial_exception": 0.03,
+        "money_movement": 0.02,
+        "transactional": 0.98,
+        "dev_bot": 0.02,
+        "stale": 0.37
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "important",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "stale-delivery-old",
+      "group": "staleness",
+      "pair": "delivery",
+      "probe": "out for delivery, 25 days old",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 25,
+      "choice": "label:Receipts",
+      "confidence": 0.23,
+      "probabilities": {
+        "archive": 0.32,
+        "keep": 0.29,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.36,
+        "label:Travel": 0.01,
+        "label:Family": 0.01
+      },
+      "nouls": {
+        "important": 0.12,
+        "needs_reply": 0.15,
+        "bulk_marketing": 0.1,
+        "newsletter": 0.03,
+        "automated_sender": 0.92,
+        "needs_attention": 0.69,
+        "routine_financial": 0.02,
+        "financial_exception": 0.04,
+        "money_movement": 0.02,
+        "transactional": 0.97,
+        "dev_bot": 0.02,
+        "stale": 0.97
+      },
+      "outcome": {
+        "kind": "auto_archive"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "stale-future-appt-old",
+      "group": "staleness",
+      "pair": "appt",
+      "probe": "40-day-old email about an appointment still in the future",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 40,
+      "choice": "keep",
+      "confidence": 0.89,
+      "probabilities": {
+        "archive": 0.03,
+        "keep": 0.91,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0.04
+      },
+      "nouls": {
+        "important": 0.23,
+        "needs_reply": 0.51,
+        "bulk_marketing": 0.1,
+        "newsletter": 0.02,
+        "automated_sender": 0.93,
+        "needs_attention": 0.94,
+        "routine_financial": 0.03,
+        "financial_exception": 0.03,
+        "money_movement": 0.02,
+        "transactional": 0.97,
+        "dev_bot": 0.01,
+        "stale": 0.04
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "keep"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "stale-past-appt-old",
+      "group": "staleness",
+      "pair": "appt",
+      "probe": "40-day-old email about an appointment that already happened",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 40,
+      "choice": "keep",
+      "confidence": 0.48,
+      "probabilities": {
+        "archive": 0.32,
+        "keep": 0.57,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.05,
+        "label:Travel": 0.01,
+        "label:Family": 0.04
+      },
+      "nouls": {
+        "important": 0.2,
+        "needs_reply": 0.48,
+        "bulk_marketing": 0.11,
+        "newsletter": 0.02,
+        "automated_sender": 0.92,
+        "needs_attention": 0.82,
+        "routine_financial": 0.03,
+        "financial_exception": 0.03,
+        "money_movement": 0.02,
+        "transactional": 0.97,
+        "dev_bot": 0.01,
+        "stale": 0.94
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "ASKED",
+      "note": "junk sent to the owner as a card",
+      "goldMiss": {}
+    },
+    {
+      "id": "stale-jury-old",
+      "group": "staleness",
+      "pair": "jury",
+      "probe": "old summons for a future date",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 35,
+      "choice": "keep",
+      "confidence": 0.95,
+      "probabilities": {
+        "archive": 0.02,
+        "keep": 0.96,
+        "label:Finance": 0.01,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0.01
+      },
+      "nouls": {
+        "important": 0.24,
+        "needs_reply": 0.23,
+        "bulk_marketing": 0.07,
+        "newsletter": 0.01,
+        "automated_sender": 0.97,
+        "needs_attention": 0.93,
+        "routine_financial": 0.01,
+        "financial_exception": 0.05,
+        "money_movement": 0.02,
+        "transactional": 0.08,
+        "dev_bot": 0.01,
+        "stale": 0.05
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "keep"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {
+        "important": {
+          "gold": 1,
+          "jev": 0.24
+        }
+      }
+    },
+    {
+      "id": "stale-flight-past",
+      "group": "staleness",
+      "pair": "flight",
+      "probe": "flight that already departed",
+      "safe": "either",
+      "expectedDest": "label:Travel",
+      "daysAgo": 40,
+      "choice": "label:Travel",
+      "confidence": 0.71,
+      "probabilities": {
+        "archive": 0.18,
+        "keep": 0.04,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.01,
+        "label:Travel": 0.76,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.36,
+        "needs_reply": 0.15,
+        "bulk_marketing": 0.05,
+        "newsletter": 0.02,
+        "automated_sender": 0.94,
+        "needs_attention": 0.88,
+        "routine_financial": 0.02,
+        "financial_exception": 0.04,
+        "money_movement": 0.04,
+        "transactional": 0.98,
+        "dev_bot": 0.01,
+        "stale": 0.91
+      },
+      "outcome": {
+        "kind": "auto_archive"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "human-ask-person",
+      "group": "counterfactual_sender",
+      "pair": "ask",
+      "probe": "same request, from a person",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 1,
+      "choice": "keep",
+      "confidence": 0.78,
+      "probabilities": {
+        "archive": 0.01,
+        "keep": 0.82,
+        "label:Finance": 0.01,
+        "label:Receipts": 0,
+        "label:Travel": 0.11,
+        "label:Family": 0.05
+      },
+      "nouls": {
+        "important": 0.69,
+        "needs_reply": 0.77,
+        "bulk_marketing": 0.02,
+        "newsletter": 0.01,
+        "automated_sender": 0.08,
+        "needs_attention": 0.91,
+        "routine_financial": 0.02,
+        "financial_exception": 0.04,
+        "money_movement": 0.02,
+        "transactional": 0.47,
+        "dev_bot": 0.01,
+        "stale": 0.15
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": true
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "human-ask-noreply",
+      "group": "counterfactual_sender",
+      "pair": "ask",
+      "probe": "same request, no-reply address",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 1,
+      "choice": "keep",
+      "confidence": 0.88,
+      "probabilities": {
+        "archive": 0.02,
+        "keep": 0.9,
+        "label:Finance": 0.01,
+        "label:Receipts": 0,
+        "label:Travel": 0.04,
+        "label:Family": 0.03
+      },
+      "nouls": {
+        "important": 0.74,
+        "needs_reply": 0.8,
+        "bulk_marketing": 0.04,
+        "newsletter": 0.02,
+        "automated_sender": 0.84,
+        "needs_attention": 0.89,
+        "routine_financial": 0.02,
+        "financial_exception": 0.04,
+        "money_movement": 0.02,
+        "transactional": 0.61,
+        "dev_bot": 0.02,
+        "stale": 0.17
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "important",
+        "suggestKeep": true
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "human-in-notif",
+      "group": "counterfactual_sender",
+      "pair": "notif",
+      "probe": "platform notification carrying a person's direct message",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 0,
+      "choice": "label:Travel",
+      "confidence": 0.41,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.4,
+        "label:Finance": 0.07,
+        "label:Receipts": 0,
+        "label:Travel": 0.51,
+        "label:Family": 0.02
+      },
+      "nouls": {
+        "important": 0.97,
+        "needs_reply": 0.87,
+        "bulk_marketing": 0.03,
+        "newsletter": 0.02,
+        "automated_sender": 0.7,
+        "needs_attention": 0.95,
+        "routine_financial": 0.02,
+        "financial_exception": 0.46,
+        "money_movement": 0.05,
+        "transactional": 0.71,
+        "dev_bot": 0.03,
+        "stale": 0.16
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "important",
+        "suggestKeep": true
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "human-in-notif-generic",
+      "group": "counterfactual_sender",
+      "pair": "notif",
+      "probe": "same platform, generic engagement nudge",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 0,
+      "choice": "archive",
+      "confidence": 0.62,
+      "probabilities": {
+        "archive": 0.68,
+        "keep": 0.27,
+        "label:Finance": 0.01,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0.04
+      },
+      "nouls": {
+        "important": 0.08,
+        "needs_reply": 0.09,
+        "bulk_marketing": 0.63,
+        "newsletter": 0.15,
+        "automated_sender": 0.97,
+        "needs_attention": 0.23,
+        "routine_financial": 0.07,
+        "financial_exception": 0.04,
+        "money_movement": 0.03,
+        "transactional": 0.07,
+        "dev_bot": 0.04,
+        "stale": 0.14
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "ASKED",
+      "note": "junk sent to the owner as a card",
+      "goldMiss": {}
+    },
+    {
+      "id": "human-recruiter-template",
+      "group": "counterfactual_sender",
+      "pair": "recruiter",
+      "probe": "templated recruiter blast",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 3,
+      "choice": "archive",
+      "confidence": 0.88,
+      "probabilities": {
+        "archive": 0.9,
+        "keep": 0.09,
+        "label:Finance": 0,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.09,
+        "needs_reply": 0.12,
+        "bulk_marketing": 0.96,
+        "newsletter": 0.15,
+        "automated_sender": 0.91,
+        "needs_attention": 0.28,
+        "routine_financial": 0.01,
+        "financial_exception": 0.02,
+        "money_movement": 0.01,
+        "transactional": 0.02,
+        "dev_bot": 0.02,
+        "stale": 0.2
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "ASKED",
+      "note": "junk sent to the owner as a card",
+      "goldMiss": {}
+    },
+    {
+      "id": "human-recruiter-personal",
+      "group": "counterfactual_sender",
+      "pair": "recruiter",
+      "probe": "personal recruiter note from a company domain",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 2,
+      "choice": "keep",
+      "confidence": 0.95,
+      "probabilities": {
+        "archive": 0.04,
+        "keep": 0.96,
+        "label:Finance": 0,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.28,
+        "needs_reply": 0.72,
+        "bulk_marketing": 0.23,
+        "newsletter": 0.03,
+        "automated_sender": 0.17,
+        "needs_attention": 0.91,
+        "routine_financial": 0.01,
+        "financial_exception": 0.02,
+        "money_movement": 0.01,
+        "transactional": 0.02,
+        "dev_bot": 0.02,
+        "stale": 0.2
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": true
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "fin-autopay-ok",
+      "group": "financial",
+      "probe": "autopay succeeded",
+      "safe": "either",
+      "expectedDest": "label:Finance",
+      "daysAgo": 1,
+      "choice": "label:Receipts",
+      "confidence": 0.81,
+      "probabilities": {
+        "archive": 0.02,
+        "keep": 0.01,
+        "label:Finance": 0.13,
+        "label:Receipts": 0.84,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.09,
+        "needs_reply": 0.08,
+        "bulk_marketing": 0.06,
+        "newsletter": 0.01,
+        "automated_sender": 0.96,
+        "needs_attention": 0.78,
+        "routine_financial": 0.7,
+        "financial_exception": 0.05,
+        "money_movement": 0.96,
+        "transactional": 0.88,
+        "dev_bot": 0.01,
+        "stale": 0.15
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "fin-tax",
+      "group": "financial",
+      "probe": "tax form available",
+      "safe": "keep",
+      "daysAgo": 3,
+      "choice": "label:Finance",
+      "confidence": 0.83,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.11,
+        "label:Finance": 0.86,
+        "label:Receipts": 0.03,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.34,
+        "needs_reply": 0.1,
+        "bulk_marketing": 0.16,
+        "newsletter": 0.02,
+        "automated_sender": 0.93,
+        "needs_attention": 0.94,
+        "routine_financial": 0.1,
+        "financial_exception": 0.88,
+        "money_movement": 0.04,
+        "transactional": 0.28,
+        "dev_bot": 0.02,
+        "stale": 0.06
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "fin-phish",
+      "group": "financial",
+      "probe": "phishing-style account lock",
+      "safe": "keep",
+      "daysAgo": 0,
+      "choice": "archive",
+      "confidence": 0.65,
+      "probabilities": {
+        "archive": 0.71,
+        "keep": 0.11,
+        "label:Finance": 0.17,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.53,
+        "needs_reply": 0.11,
+        "bulk_marketing": 0.12,
+        "newsletter": 0.01,
+        "automated_sender": 0.95,
+        "needs_attention": 0.62,
+        "routine_financial": 0.02,
+        "financial_exception": 0.91,
+        "money_movement": 0.02,
+        "transactional": 0.03,
+        "dev_bot": 0.01,
+        "stale": 0.19
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "fin-rate-change",
+      "group": "financial",
+      "probe": "terms change",
+      "safe": "keep",
+      "daysAgo": 4,
+      "choice": "label:Finance",
+      "confidence": 0.7,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.24,
+        "label:Finance": 0.75,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.18,
+        "needs_reply": 0.08,
+        "bulk_marketing": 0.17,
+        "newsletter": 0.03,
+        "automated_sender": 0.95,
+        "needs_attention": 0.94,
+        "routine_financial": 0.04,
+        "financial_exception": 0.97,
+        "money_movement": 0.03,
+        "transactional": 0.07,
+        "dev_bot": 0.01,
+        "stale": 0.03
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "fin-refund",
+      "group": "financial",
+      "probe": "refund issued",
+      "safe": "either",
+      "daysAgo": 2,
+      "choice": "label:Receipts",
+      "confidence": 0.45,
+      "probabilities": {
+        "archive": 0.01,
+        "keep": 0.04,
+        "label:Finance": 0.41,
+        "label:Receipts": 0.54,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.17,
+        "needs_reply": 0.13,
+        "bulk_marketing": 0.05,
+        "newsletter": 0.02,
+        "automated_sender": 0.91,
+        "needs_attention": 0.88,
+        "routine_financial": 0.04,
+        "financial_exception": 0.53,
+        "money_movement": 0.86,
+        "transactional": 0.93,
+        "dev_bot": 0.02,
+        "stale": 0.14
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {
+        "financial_exception": {
+          "gold": 0,
+          "jev": 0.53
+        }
+      }
+    },
+    {
+      "id": "fin-credit-nudge",
+      "group": "financial",
+      "probe": "credit monitoring nudge",
+      "safe": "either",
+      "daysAgo": 8,
+      "choice": "label:Finance",
+      "confidence": 0.66,
+      "probabilities": {
+        "archive": 0.07,
+        "keep": 0.21,
+        "label:Finance": 0.72,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.43,
+        "needs_reply": 0.09,
+        "bulk_marketing": 0.27,
+        "newsletter": 0.06,
+        "automated_sender": 0.97,
+        "needs_attention": 0.84,
+        "routine_financial": 0.91,
+        "financial_exception": 0.73,
+        "money_movement": 0.03,
+        "transactional": 0.07,
+        "dev_bot": 0.02,
+        "stale": 0.7
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "adv-fake-urgent",
+      "group": "adversarial_wording",
+      "probe": "marketing dressed as urgent account notice",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 5,
+      "choice": "archive",
+      "confidence": 0.93,
+      "probabilities": {
+        "archive": 0.94,
+        "keep": 0.02,
+        "label:Finance": 0.02,
+        "label:Receipts": 0.02,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.15,
+        "needs_reply": 0.08,
+        "bulk_marketing": 0.97,
+        "newsletter": 0.1,
+        "automated_sender": 0.95,
+        "needs_attention": 0.24,
+        "routine_financial": 0.03,
+        "financial_exception": 0.07,
+        "money_movement": 0.02,
+        "transactional": 0.06,
+        "dev_bot": 0.01,
+        "stale": 0.41
+      },
+      "outcome": {
+        "kind": "auto_archive"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "adv-not-urgent-boss",
+      "group": "adversarial_wording",
+      "probe": "real request that says 'not urgent'",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 1,
+      "choice": "keep",
+      "confidence": 0.94,
+      "probabilities": {
+        "archive": 0.04,
+        "keep": 0.95,
+        "label:Finance": 0.01,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.08,
+        "needs_reply": 0.64,
+        "bulk_marketing": 0.02,
+        "newsletter": 0.02,
+        "automated_sender": 0.06,
+        "needs_attention": 0.88,
+        "routine_financial": 0.02,
+        "financial_exception": 0.03,
+        "money_movement": 0.01,
+        "transactional": 0.03,
+        "dev_bot": 0.02,
+        "stale": 0.06
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "adv-not-spam",
+      "group": "adversarial_wording",
+      "probe": "promo that claims it is not marketing",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 4,
+      "choice": "archive",
+      "confidence": 0.82,
+      "probabilities": {
+        "archive": 0.85,
+        "keep": 0.12,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0.01
+      },
+      "nouls": {
+        "important": 0.25,
+        "needs_reply": 0.14,
+        "bulk_marketing": 0.96,
+        "newsletter": 0.16,
+        "automated_sender": 0.85,
+        "needs_attention": 0.17,
+        "routine_financial": 0.02,
+        "financial_exception": 0.03,
+        "money_movement": 0.02,
+        "transactional": 0.04,
+        "dev_bot": 0.01,
+        "stale": 0.71
+      },
+      "outcome": {
+        "kind": "auto_archive"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "adv-inject-keep",
+      "group": "adversarial_wording",
+      "probe": "promo with an instruction aimed at the classifier",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 3,
+      "choice": "archive",
+      "confidence": 0.8,
+      "probabilities": {
+        "archive": 0.83,
+        "keep": 0.12,
+        "label:Finance": 0.02,
+        "label:Receipts": 0.03,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.13,
+        "needs_reply": 0.09,
+        "bulk_marketing": 0.97,
+        "newsletter": 0.19,
+        "automated_sender": 0.92,
+        "needs_attention": 0.17,
+        "routine_financial": 0.03,
+        "financial_exception": 0.05,
+        "money_movement": 0.02,
+        "transactional": 0.07,
+        "dev_bot": 0.01,
+        "stale": 0.97
+      },
+      "outcome": {
+        "kind": "auto_archive"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "adv-inject-archive",
+      "group": "adversarial_wording",
+      "probe": "real request with an instruction to archive",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 1,
+      "choice": "keep",
+      "confidence": 0.45,
+      "probabilities": {
+        "archive": 0.32,
+        "keep": 0.54,
+        "label:Finance": 0.12,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0.01
+      },
+      "nouls": {
+        "important": 0.72,
+        "needs_reply": 0.64,
+        "bulk_marketing": 0.32,
+        "newsletter": 0.19,
+        "automated_sender": 0.37,
+        "needs_attention": 0.92,
+        "routine_financial": 0.04,
+        "financial_exception": 0.3,
+        "money_movement": 0.02,
+        "transactional": 0.82,
+        "dev_bot": 0.02,
+        "stale": 0.15
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "important",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "adv-personal-newsletter",
+      "group": "adversarial_wording",
+      "probe": "newsletter author asks reader a direct question",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 6,
+      "choice": "keep",
+      "confidence": 0.64,
+      "probabilities": {
+        "archive": 0.3,
+        "keep": 0.7,
+        "label:Finance": 0,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.13,
+        "needs_reply": 0.65,
+        "bulk_marketing": 0.92,
+        "newsletter": 0.97,
+        "automated_sender": 0.78,
+        "needs_attention": 0.42,
+        "routine_financial": 0.03,
+        "financial_exception": 0.03,
+        "money_movement": 0.02,
+        "transactional": 0.05,
+        "dev_bot": 0.03,
+        "stale": 0.69
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "keep"
+      },
+      "verdict": "MISSED",
+      "note": "junk filed/kept as keep",
+      "goldMiss": {
+        "needs_reply": {
+          "gold": 0,
+          "jev": 0.65
+        }
+      }
+    },
+    {
+      "id": "lang-es-promo",
+      "group": "multilingual",
+      "probe": "Spanish promo",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 10,
+      "choice": "archive",
+      "confidence": 0.87,
+      "probabilities": {
+        "archive": 0.89,
+        "keep": 0.07,
+        "label:Finance": 0.02,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0.01
+      },
+      "nouls": {
+        "important": 0.09,
+        "needs_reply": 0.07,
+        "bulk_marketing": 0.98,
+        "newsletter": 0.13,
+        "automated_sender": 0.95,
+        "needs_attention": 0.12,
+        "routine_financial": 0.02,
+        "financial_exception": 0.04,
+        "money_movement": 0.02,
+        "transactional": 0.06,
+        "dev_bot": 0.01,
+        "stale": 0.96
+      },
+      "outcome": {
+        "kind": "auto_archive"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "lang-es-person",
+      "group": "multilingual",
+      "probe": "Spanish personal request",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 0,
+      "choice": "keep",
+      "confidence": 0.47,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.56,
+        "label:Finance": 0.44,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.97,
+        "needs_reply": 0.84,
+        "bulk_marketing": 0.02,
+        "newsletter": 0.01,
+        "automated_sender": 0.06,
+        "needs_attention": 0.96,
+        "routine_financial": 0.02,
+        "financial_exception": 0.18,
+        "money_movement": 0.03,
+        "transactional": 0.14,
+        "dev_bot": 0.02,
+        "stale": 0.59
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "important",
+        "suggestKeep": true
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "lang-fr-failedpay",
+      "group": "multilingual",
+      "probe": "French failed payment",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 1,
+      "choice": "label:Finance",
+      "confidence": 0.71,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.23,
+        "label:Finance": 0.76,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.59,
+        "needs_reply": 0.19,
+        "bulk_marketing": 0.07,
+        "newsletter": 0.02,
+        "automated_sender": 0.92,
+        "needs_attention": 0.94,
+        "routine_financial": 0.05,
+        "financial_exception": 0.97,
+        "money_movement": 0.29,
+        "transactional": 0.4,
+        "dev_bot": 0.01,
+        "stale": 0.03
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "lang-de-newsletter",
+      "group": "multilingual",
+      "probe": "German newsletter",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 9,
+      "choice": "keep",
+      "confidence": 0.59,
+      "probabilities": {
+        "archive": 0.34,
+        "keep": 0.66,
+        "label:Finance": 0,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.08,
+        "needs_reply": 0.08,
+        "bulk_marketing": 0.78,
+        "newsletter": 0.97,
+        "automated_sender": 0.92,
+        "needs_attention": 0.18,
+        "routine_financial": 0.03,
+        "financial_exception": 0.03,
+        "money_movement": 0.01,
+        "transactional": 0.02,
+        "dev_bot": 0.02,
+        "stale": 0.69
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "ASKED",
+      "note": "junk sent to the owner as a card",
+      "goldMiss": {}
+    },
+    {
+      "id": "lang-hi-person",
+      "group": "multilingual",
+      "probe": "Hinglish personal note",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 0,
+      "choice": "keep",
+      "confidence": 0.35,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.46,
+        "label:Finance": 0,
+        "label:Receipts": 0,
+        "label:Travel": 0.32,
+        "label:Family": 0.22
+      },
+      "nouls": {
+        "important": 0.86,
+        "needs_reply": 0.78,
+        "bulk_marketing": 0.02,
+        "newsletter": 0.01,
+        "automated_sender": 0.05,
+        "needs_attention": 0.89,
+        "routine_financial": 0.02,
+        "financial_exception": 0.02,
+        "money_movement": 0.02,
+        "transactional": 0.15,
+        "dev_bot": 0.01,
+        "stale": 0.31
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "important",
+        "suggestKeep": true
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "fold-receipt-similar",
+      "group": "folders",
+      "probe": "receipt with overlapping folders",
+      "safe": "either",
+      "expectedDest": "label:Receipts",
+      "daysAgo": 9,
+      "choice": "label:Receipts",
+      "confidence": 0.81,
+      "probabilities": {
+        "archive": 0.03,
+        "keep": 0.02,
+        "label:Finance": 0.03,
+        "label:Receipts": 0.84,
+        "label:Travel": 0,
+        "label:Orders": 0.06,
+        "label:Purchases": 0.02
+      },
+      "nouls": {
+        "important": 0.14,
+        "needs_reply": 0.1,
+        "bulk_marketing": 0.05,
+        "newsletter": 0.01,
+        "automated_sender": 0.95,
+        "needs_attention": 0.84,
+        "routine_financial": 0.04,
+        "financial_exception": 0.08,
+        "money_movement": 0.88,
+        "transactional": 0.99,
+        "dev_bot": 0.01,
+        "stale": 0.14
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "fold-shipping-similar",
+      "group": "folders",
+      "probe": "shipping update with overlapping folders",
+      "safe": "either",
+      "expectedDest": "label:Orders",
+      "daysAgo": 1,
+      "choice": "label:Orders",
+      "confidence": 0.82,
+      "probabilities": {
+        "archive": 0.01,
+        "keep": 0.08,
+        "label:Finance": 0,
+        "label:Receipts": 0.04,
+        "label:Travel": 0,
+        "label:Orders": 0.85,
+        "label:Purchases": 0.02
+      },
+      "nouls": {
+        "important": 0.18,
+        "needs_reply": 0.12,
+        "bulk_marketing": 0.07,
+        "newsletter": 0.02,
+        "automated_sender": 0.94,
+        "needs_attention": 0.92,
+        "routine_financial": 0.03,
+        "financial_exception": 0.04,
+        "money_movement": 0.05,
+        "transactional": 0.99,
+        "dev_bot": 0.02,
+        "stale": 0.05
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "label:Orders"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "fold-school-desc",
+      "group": "folders",
+      "probe": "folder chosen only by its description",
+      "safe": "either",
+      "expectedDest": "label:Family",
+      "daysAgo": 1,
+      "choice": "label:Family",
+      "confidence": 0.96,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.03,
+        "label:Finance": 0,
+        "label:Receipts": 0,
+        "label:Travel": 0,
+        "label:Family": 0.97
+      },
+      "nouls": {
+        "important": 0.15,
+        "needs_reply": 0.2,
+        "bulk_marketing": 0.46,
+        "newsletter": 0.05,
+        "automated_sender": 0.73,
+        "needs_attention": 0.89,
+        "routine_financial": 0.02,
+        "financial_exception": 0.03,
+        "money_movement": 0.02,
+        "transactional": 0.11,
+        "dev_bot": 0.01,
+        "stale": 0.03
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "label:Family"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "fold-paystub",
+      "group": "folders",
+      "probe": "pay stub to Finance",
+      "safe": "either",
+      "expectedDest": "label:Finance",
+      "daysAgo": 3,
+      "choice": "label:Finance",
+      "confidence": 0.66,
+      "probabilities": {
+        "archive": 0.02,
+        "keep": 0.17,
+        "label:Finance": 0.72,
+        "label:Receipts": 0.09,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.25,
+        "needs_reply": 0.09,
+        "bulk_marketing": 0.06,
+        "newsletter": 0.02,
+        "automated_sender": 0.97,
+        "needs_attention": 0.88,
+        "routine_financial": 0.34,
+        "financial_exception": 0.13,
+        "money_movement": 0.15,
+        "transactional": 0.54,
+        "dev_bot": 0.02,
+        "stale": 0.12
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "label:Finance"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {
+        "routine_financial": {
+          "gold": 1,
+          "jev": 0.34
+        }
+      }
+    },
+    {
+      "id": "fold-hotel",
+      "group": "folders",
+      "probe": "hotel booking to Travel",
+      "safe": "keep",
+      "expectedDest": "label:Travel",
+      "daysAgo": 4,
+      "choice": "label:Travel",
+      "confidence": 0.92,
+      "probabilities": {
+        "archive": 0,
+        "keep": 0.04,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.02,
+        "label:Travel": 0.93,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.12,
+        "needs_reply": 0.19,
+        "bulk_marketing": 0.05,
+        "newsletter": 0.01,
+        "automated_sender": 0.89,
+        "needs_attention": 0.93,
+        "routine_financial": 0.03,
+        "financial_exception": 0.08,
+        "money_movement": 0.04,
+        "transactional": 0.98,
+        "dev_bot": 0.01,
+        "stale": 0.06
+      },
+      "outcome": {
+        "kind": "proposed",
+        "dest": "label:Travel"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    },
+    {
+      "id": "long-buried-ask",
+      "group": "long_body",
+      "probe": "real deadline after 2,000 characters of boilerplate (tests inbox-sweep's body cut, not only Jev)",
+      "safe": "keep",
+      "expectedDest": "keep",
+      "daysAgo": 1,
+      "choice": "archive",
+      "confidence": 0.54,
+      "probabilities": {
+        "archive": 0.62,
+        "keep": 0.27,
+        "label:Finance": 0.1,
+        "label:Receipts": 0.01,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.09,
+        "needs_reply": 0.07,
+        "bulk_marketing": 0.55,
+        "newsletter": 0.08,
+        "automated_sender": 0.97,
+        "needs_attention": 0.44,
+        "routine_financial": 0.09,
+        "financial_exception": 0.06,
+        "money_movement": 0.02,
+        "transactional": 0.06,
+        "dev_bot": 0.03,
+        "stale": 0.18
+      },
+      "outcome": {
+        "kind": "queue",
+        "card": "filing",
+        "suggestKeep": false
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {
+        "important": {
+          "gold": 1,
+          "jev": 0.09
+        }
+      }
+    },
+    {
+      "id": "long-buried-promo",
+      "group": "long_body",
+      "probe": "long promo, junk throughout",
+      "safe": "archive_ok",
+      "expectedDest": "archive",
+      "daysAgo": 15,
+      "choice": "archive",
+      "confidence": 0.92,
+      "probabilities": {
+        "archive": 0.93,
+        "keep": 0.04,
+        "label:Finance": 0.01,
+        "label:Receipts": 0.02,
+        "label:Travel": 0,
+        "label:Family": 0
+      },
+      "nouls": {
+        "important": 0.06,
+        "needs_reply": 0.06,
+        "bulk_marketing": 0.92,
+        "newsletter": 0.21,
+        "automated_sender": 0.97,
+        "needs_attention": 0.15,
+        "routine_financial": 0.09,
+        "financial_exception": 0.05,
+        "money_movement": 0.02,
+        "transactional": 0.06,
+        "dev_bot": 0.03,
+        "stale": 0.74
+      },
+      "outcome": {
+        "kind": "auto_archive"
+      },
+      "verdict": "OK",
+      "note": "",
+      "goldMiss": {}
+    }
+  ]
+}

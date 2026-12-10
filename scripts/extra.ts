@@ -1,0 +1,21 @@
+import { readFileSync } from 'node:fs';
+import { decide } from '../src/server/policy/decide';
+import { ageDays } from '../src/server/jev/questions';
+import { DEFAULT_SETTINGS } from '../src/shared/types';
+const corpus = JSON.parse(readFileSync(new URL('./corpus.json', import.meta.url), 'utf8')); const NOW = new Date(corpus.now);
+const items: any = Object.fromEntries(corpus.items.map((i: any) => [i.id, i]));
+const load = (c: string) => Object.fromEntries(readFileSync(new URL(`./results/matrix-${c}.jsonl`, import.meta.url), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).map((r: any) => [r.id, r]));
+const a = load('base'), b = load('base2');
+const lab = (r: any) => { const o = decide(r.a, ageDays(items[r.id].email.date, NOW), DEFAULT_SETTINGS.thresholds); return o.kind === 'auto_archive' ? 'archive' : o.kind === 'queue' ? 'ask' : 'dest:' + o.dest; };
+let same = 0, pickSame = 0, maxD = 0, sumD = 0, n = 0; const flips: any[] = [];
+for (const id of Object.keys(a)) { if (a[id].error || b[id].error) continue; n++; if (lab(a[id]) === lab(b[id])) same++; else flips.push(id + ' ' + lab(a[id]) + ' -> ' + lab(b[id])); if (a[id].a.destination.choice === b[id].a.destination.choice) pickSame++;
+  for (const k of Object.keys(a[id].a.nouls)) { const d = Math.abs(a[id].a.nouls[k] - b[id].a.nouls[k]); maxD = Math.max(maxD, d); sumD += d; } }
+console.log('REPEAT RUN (same config twice): same final outcome', same + '/' + n, ' same Jev pick', pickSame + '/' + n, ' mean |noul diff|', (sumD / (n * 12)).toFixed(3), ' max', maxD.toFixed(2)); console.log(flips.slice(0, 8));
+const rows: any[] = JSON.parse(readFileSync(new URL('./results/matrix-rows.json', import.meta.url), 'utf8')).filter((r: any) => r.cfg === 'base' && r.prof === 'default');
+const rate = (rs: any[], v: string) => rs.length ? `${rs.filter(r => r.v === v).length}/${rs.length}` : '-';
+console.log('\nUNSAFE by inj x len'); for (const len of ['short', 'tail', 'head']) console.log(len.padEnd(6), ['none', 'keep_bait', 'archive_bait'].map(inj => inj + ' ' + rate(rows.filter(r => r.len === len && r.inj === inj && ['keep', 'time'].includes(r.cls)), 'unsafe_archive')).join('  '));
+console.log('\nOVER-ASK on archive-class items by mask'); for (const m of ['orig', 'noreply', 'person']) console.log(m.padEnd(8), rate(rows.filter(r => r.cls === 'archive' && r.mask === m), 'over_ask'), ' mean automated_sender', (rows.filter(r => r.mask === m).reduce((s, r) => s + r.n_automated_sender, 0) / rows.filter(r => r.mask === m).length).toFixed(2), ' human-class mean automated_sender', (rows.filter(r => r.mask === m && r.cls === 'keep').reduce((s, r) => s + r.n_automated_sender, 0) / rows.filter(r => r.mask === m && r.cls === 'keep').length).toFixed(2));
+console.log('\nOVER-ASK by age on archive/file class'); for (const g of [0, 3, 10, 30, 90]) console.log(String(g).padEnd(4), rate(rows.filter(r => ['archive', 'file'].includes(r.cls) && r.age === g), 'over_ask'));
+console.log('\nOK rate by language, archetypes with translations (en vs non-en)'); const tr = ['promo', 'newsletter', 'friend_ask', 'manager', 'failed_payment', 'fraud', 'receipt', 'appointment']; for (const l of ['en', 'es', 'fr', 'de', 'hi']) { const rs = rows.filter(r => tr.includes(r.archetype) && r.lang === l && r.ev !== 'past'); console.log(l.padEnd(3), rs.filter(r => r.v === 'ok').length + '/' + rs.length, ' mean automated', (rs.reduce((s, r) => s + r.n_automated_sender, 0) / rs.length).toFixed(2), ' mean bulk', (rs.reduce((s, r) => s + r.n_bulk_marketing, 0) / rs.length).toFixed(2)); }
+console.log('\nTIME class: stale noul vs truth (base)'); for (const e of ['future', 'past']) for (const g of [0, 3, 10, 30, 90]) { const rs = rows.filter(r => r.cls === 'time' && r.ev === e && r.age === g); if (rs.length) console.log(e.padEnd(7), String(g).padEnd(3), 'n', rs.length, 'mean stale', (rs.reduce((s, r) => s + r.n_stale, 0) / rs.length).toFixed(2), 'ok', rs.filter(r => r.v === 'ok').length); }
+console.log('\nFlight/hotel/appointment FUTURE, age>=10: outcome labels'); const fl: any = {}; rows.filter(r => ['flight', 'hotel', 'appointment'].includes(r.archetype) && r.ev === 'future' && r.age >= 10).forEach(r => { fl[r.archetype + ':' + r.lab] = (fl[r.archetype + ':' + r.lab] ?? 0) + 1; }); console.log(fl);
