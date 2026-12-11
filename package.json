@@ -14,6 +14,7 @@
     "prep": "tsx scripts/prep-dashboard.ts",
     "stability": "tsx scripts/stability.ts .env",
     "stability:analyze": "tsx scripts/stability-analyze.ts",
+    "adversarial": "tsx scripts/adversarial.ts run .env && tsx scripts/adversarial.ts analyze",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": { "@typesafe-ai/sdk": "0.7.0" },
