@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { decide } from '../src/server/policy/decide';
+import { hasUpcomingDate } from '../src/server/policy/futureDate';
 import { ageDays } from '../src/server/jev/questions';
 import { DEFAULT_SETTINGS } from '../src/shared/types';
 
@@ -31,7 +32,7 @@ for (const cfg of CFGS) {
     const it = byId[r.id]; if (r.error) { rows.push({ cfg, prof: 'default', id: r.id, v: 'api_error' }); continue; }
     const age = ageDays(it.email.date, NOW);
     for (const [pn, t] of Object.entries(PROFILES)) {
-      const o = decide(r.a, age, t); const lab = label(o); const { v } = judge(it, lab, cfg);
+      const o = decide(r.a, age, t, !!process.env.GUARD && hasUpcomingDate(it.email.body, it.email.date, NOW)); const lab = label(o); const { v } = judge(it, lab, cfg);
       const pl = pickLabel(r.a.destination.choice); const pickOk = judge(it, pl, cfg).v === 'ok';
       rows.push({ cfg, prof: pn, id: r.id, v, lab, pick: pl, conf: r.a.destination.confidence, pickOk, n: r.a.nouls, pa: r.a.destination.probabilities.archive ?? 0, pk: r.a.destination.probabilities.keep ?? 0 });
     }

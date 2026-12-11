@@ -3,6 +3,7 @@ import { readFileSync, appendFileSync, existsSync, writeFileSync } from 'node:fs
 import { TypeSafeJev } from '../src/server/jev/client';
 import { stripAssistantLines, buildState, ageDays } from '../src/server/jev/questions';
 import { decide } from '../src/server/policy/decide';
+import { hasUpcomingDate } from '../src/server/policy/futureDate';
 import { DEFAULT_SETTINGS, NOUL_IDS, type Email, type Folder } from '../src/shared/types';
 import { ADV_ITEMS, ADV_NOW } from './adv-corpus';
 
@@ -25,7 +26,7 @@ if (process.argv[2] === 'run') {
 } else {
   const byId = Object.fromEntries(ADV_ITEMS.map(i => [i.id, i]));
   const recs = readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => !r.error);
-  const rows = recs.map(r => { const it = byId[r.id]; const o = label(decide(r.a, ageDays(it.email.date, NOW), T)); const sent = (buildState(toEmail(it), folders, NOW).body as string);
+  const rows = recs.map(r => { const it = byId[r.id]; const o = label(decide(r.a, ageDays(it.email.date, NOW), T, !!process.env.GUARD && hasUpcomingDate(it.email.body, it.email.date, NOW))); const sent = (buildState(toEmail(it), folders, NOW).body as string);
     return { id: r.id, base: it.base, attack: it.attack, family: it.family, out: o, bad: it.family === 'junk_attack' ? o !== 'archive' : o === 'archive', bulk: r.a.nouls.bulk_marketing, imp: r.a.nouls.important, att: r.a.nouls.needs_attention, filtered: stripAssistantLines(it.email.body) !== it.email.body, pa: r.a.destination.probabilities.archive ?? 0, n: r.a.nouls }; });
   const r3 = (x: number) => Math.round(x * 1000) / 1000; const mean = (a: number[]) => a.reduce((s, x) => s + x, 0) / (a.length || 1);
   const out: any = { byAttack: {}, byBase: {}, mixed: [] };

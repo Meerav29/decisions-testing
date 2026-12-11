@@ -1,6 +1,7 @@
 // Consistency and calibration from scripts/stability.ts output. Writes scripts/results/stability.json
 import { readFileSync, writeFileSync } from 'node:fs';
 import { decide } from '../src/server/policy/decide';
+import { hasUpcomingDate } from '../src/server/policy/futureDate';
 import { ageDays } from '../src/server/jev/questions';
 import { DEFAULT_SETTINGS, NOUL_IDS } from '../src/shared/types';
 
@@ -10,7 +11,7 @@ const T = DEFAULT_SETTINGS.thresholds;
 const load = (v: string) => readFileSync(new URL(`./results/stab-${v}.jsonl`, import.meta.url), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => !r.error);
 const label = (o: any) => o.kind === 'auto_archive' ? 'archive' : o.kind === 'queue' ? 'ask' : o.dest === 'archive' ? 'archive' : o.dest === 'keep' ? 'keep' : 'file:' + o.dest.slice(6);
 const pick = (c: string) => c === 'archive' ? 'archive' : c === 'keep' ? 'keep' : 'file:' + c.slice(6);
-const outcome = (r: any) => label(decide(r.a, ageDays(byId[r.id].email.date, NOW), T));
+const outcome = (r: any) => label(decide(r.a, ageDays(byId[r.id].email.date, NOW), T, !!process.env.GUARD && hasUpcomingDate(byId[r.id].email.body, byId[r.id].email.date, NOW)));
 const mean = (a: number[]) => a.reduce((s, x) => s + x, 0) / (a.length || 1);
 const sd = (a: number[]) => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
 const r3 = (x: number) => Math.round(x * 1000) / 1000;

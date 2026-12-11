@@ -15,6 +15,7 @@
     "stability": "tsx scripts/stability.ts .env",
     "stability:analyze": "tsx scripts/stability-analyze.ts",
     "adversarial": "tsx scripts/adversarial.ts run .env && tsx scripts/adversarial.ts analyze",
+    "guard": "tsx scripts/guard-compare.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": { "@typesafe-ai/sdk": "0.7.0" },
